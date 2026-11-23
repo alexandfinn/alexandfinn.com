@@ -6,172 +6,87 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f5f6ee;
-  --ink: #192e27;
-  --green: #486d53;
-  --sage: #cedbc7;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+  --ink: #faf7e8;
+  --field: #607452;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--field);
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: url("assets/paper.png") repeat;
-  opacity: .023;
-  pointer-events: none;
-}
+body, h1, p { margin: 0; }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
-::selection { color: var(--ink); background: var(--sage); }
+a:focus-visible, button:focus-visible { outline: 2px dashed currentColor; outline-offset: 5px; }
+::selection { background: var(--ink); color: var(--field); }
 
-.card {
-  width: min(89%, 105rem);
+.poster {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
-  margin: auto;
+  padding: clamp(1.2rem, 2.8vw, 3.5rem) clamp(1.35rem, 3.6vw, 5rem);
   display: grid;
-  grid-template-rows: 1fr auto;
-  padding-block: clamp(1.5rem, 5.5vh, 4.5rem);
-  container-type: inline-size;
+  grid-template-rows: auto 1fr auto;
 }
-
-.signature {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  align-self: center;
-  font: 600 22.35cqw/.86 Bricolage, Helvetica, sans-serif;
-  font-variant-ligatures: none;
-  letter-spacing: -.034em;
-}
-
-.signature a {
-  display: block;
-  position: relative;
-  padding-inline-end: .035em;
-  text-decoration: none;
-  transition: color 200ms;
-}
-
-.profile-note {
-  pointer-events: none;
-  position: absolute;
-  top: calc(100% + .85rem);
-  left: .06em;
-  width: max-content;
-  opacity: 0;
-  transform: translateY(.3rem);
-  font: 400 .9rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: -.01em;
-  color: var(--green);
-  transition: opacity 180ms, transform 180ms;
-}
-.finn .profile-note { left: auto; right: .2rem; }
-@media (hover: hover) {
-  .signature a:hover { color: var(--green); }
-  .signature a:hover .profile-note { opacity: 1; transform: none; }
-}
-.signature a:focus-visible .profile-note { opacity: 1; transform: none; }
-.join {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 1.08em;
-  height: 1em;
-  flex: none;
-  color: var(--green);
-}
-.join canvas { position: absolute; width: 100%; height: 100%; }
-.fallback { font: italic .85em/1 Georgia, serif; }
-.join.rendered .fallback { opacity: 0; }
-
-.details {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.35rem, 2vw, 2rem) .15rem 0;
-  border-top: 1px solid #c2ccbb;
-}
-.introduction p { margin: 0; }
-.introduction p:first-child {
-  font-size: clamp(1.35rem, 2.12vw, 2.1rem);
-  line-height: 1.2;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-.introduction .history {
-  margin-top: .4rem;
-  font-size: clamp(.98rem, 1.12vw, 1.12rem);
-  line-height: 1.4;
-  letter-spacing: -.012em;
-  color: #546554;
-}
-.contact {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  min-height: 2.9rem;
-  padding-inline: 1.15rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 3rem;
-  font-size: 1rem;
-  letter-spacing: -.015em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 200ms;
-}
-.contact:hover, .contact:focus-visible { background: var(--green); }
-
-/* The two edges of a folded envelope lift when the link receives focus. */
-.envelope {
-  position: relative;
-  display: block;
-  width: 1rem;
-  height: .71rem;
-  border: 1px solid currentColor;
-  border-radius: 1.5px;
-}
-.envelope::before, .envelope::after {
+.poster::before {
   content: "";
   position: absolute;
-  top: 0;
-  height: 1px;
-  width: 61%;
+  inset: 0;
+  z-index: -1;
+  opacity: .022;
+  background: url("assets/paper.png") repeat;
+  pointer-events: none;
+}
+.topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.monogram { font: 600 1.8rem/1 Bricolage, sans-serif; letter-spacing: -.03em; }
+.contact, .baseline { font-size: clamp(.94rem, 1.15vw, 1.2rem); letter-spacing: -.025em; }
+.contact { padding: .5rem 0; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.contact:hover { text-decoration-thickness: 2px; }
+.baseline { padding-top: 1.05rem; border-top: 1px solid #faf7e855; }
+.stage { position: relative; min-height: 16rem; display: grid; align-items: center; container-type: inline-size; }
+.signature { display: flex; align-items: baseline; justify-content: space-between; font: 600 20.5cqw/.85 Bricolage, sans-serif; letter-spacing: -.042em; font-variant-ligatures: none; }
+.name { position: relative; text-decoration: none; }
+.name::after {
+  content: "";
+  position: absolute;
+  bottom: -.12em;
+  left: .04em;
+  right: 0;
+  height: 2px;
   background: currentColor;
-  transition: transform 180ms;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
 }
-.envelope::before { left: 0; transform-origin: left center; transform: rotate(33deg); }
-.envelope::after { right: 0; transform-origin: right center; transform: rotate(-33deg); }
-.contact:is(:hover, :focus-visible) .envelope::before { transform: rotate(-33deg); }
-.contact:is(:hover, :focus-visible) .envelope::after { transform: rotate(33deg); }
-
+.name:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+.and { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }
+.sculpture {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.sculpture:enabled { cursor: grab; touch-action: pan-y; }
+.sculpture:active:enabled { cursor: grabbing; }
+.sculpture canvas, .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sculpture canvas { visibility: hidden; }
+.sculpture.live canvas { visibility: visible; }
+.sculpture.live .still { visibility: hidden; }
 @media (max-aspect-ratio: 4/5) {
-  .signature {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-    align-items: center;
-    font-size: min(41.5cqw, 25svh);
-    line-height: .8;
-    row-gap: .1em;
-  }
-  .alex { grid-column: 1 / -1; }
-  .alex .profile-note { top: auto; bottom: calc(100% + .8rem); }
-  .join { width: .85em; height: .79em; }
-  .finn { justify-self: end; }
-}
-@media (max-width: 36rem) {
-  .details { align-items: start; flex-direction: column; gap: 1.2rem; }
+  .stage { min-height: 23rem; }
+  .signature { flex-direction: column; font-size: min(42cqw, 23svh); line-height: .79; gap: min(24cqw, 13svh); }
+  .finn { align-self: flex-end; }
+  .sculpture { width: min(68%, 37svh); left: 51%; top: 51%; }
+  .baseline { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  .name::after { transition: none; }
 }

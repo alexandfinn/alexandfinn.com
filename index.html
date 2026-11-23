@@ -3,38 +3,46 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f6ee">
-    <meta name="description" content="Alex and Finn design and build digital products together. Working together since 2014.">
-    <title>Alex &amp; Finn — Design and development</title>
+    <meta name="theme-color" content="#607452">
+    <meta name="description" content="Alex Assmann and Finn Pauls design and build digital products together.">
+    <title>Alex &amp; Finn — Independent product studio</title>
     <link rel="canonical" href="https://alexandfinn.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alexandfinn.com/">
-    <meta property="og:title" content="Alex &amp; Finn">
-    <meta property="og:description" content="We design and build digital products. Working together since 2014.">
+    <meta property="og:title" content="Alex &amp; Finn — Independent product studio">
+    <meta property="og:description" content="We design and build digital products.">
     <meta property="og:image" content="https://alexandfinn.com/assets/studio-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The Alex and Finn wordmark with a hand-lettered green ampersand.">
+    <meta property="og:image:alt" content="Alex and Finn with a sculptural silver ampersand on sage green.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="assets/ampersand.png">
+    <link rel="icon" href="assets/ampersand.png?v=sage">
     <link rel="preload" href="assets/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css">
-    <script src="lettering.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=sage">
+    <script src="sculpture.js?v=sage" defer></script>
   </head>
   <body>
-    <main class="card">
-      <h1 class="signature">
-        <a class="alex" href="https://www.linkedin.com/in/alexanderassmann/" aria-label="Alex Assmann on LinkedIn">alex<span class="profile-note" aria-hidden="true">Alex Assmann on LinkedIn</span></a>
-        <span class="join"><span class="fallback">&amp;</span><canvas aria-hidden="true"></canvas></span>
-        <a class="finn" href="https://www.linkedin.com/in/finnpauls/" aria-label="Finn Pauls on LinkedIn">finn<span class="profile-note" aria-hidden="true">Finn Pauls on LinkedIn</span></a>
-      </h1>
-      <div class="details">
-        <div class="introduction">
-          <p>We design and build digital products.</p>
-          <p class="history">Working together since 2014.</p>
-        </div>
-        <a class="contact" href="mailto:alexandfinn@karugamo.agency"><span class="envelope" aria-hidden="true"></span>Email us</a>
+    <main class="poster">
+      <header class="topline">
+        <span class="monogram" aria-hidden="true">a/f</span>
+        <a class="contact" href="mailto:alexandfinn@karugamo.agency">Get in touch</a>
+      </header>
+
+      <div class="stage">
+        <h1 class="signature">
+          <a class="name alex" href="https://www.linkedin.com/in/alexanderassmann/" aria-label="Alex Assmann on LinkedIn">alex</a>
+          <span class="and">&amp;</span>
+          <a class="name finn" href="https://www.linkedin.com/in/finnpauls/" aria-label="Finn Pauls on LinkedIn">finn</a>
+        </h1>
+        <button type="button" class="sculpture" aria-label="Turn the sculpted ampersand" disabled>
+          <img class="still" src="assets/ampersand-still.webp?v=sage" alt="" width="800" height="800">
+          <canvas aria-hidden="true"></canvas>
+        </button>
       </div>
+
+      <footer class="baseline">
+        <p>We design and build digital products.</p>
+      </footer>
     </main>
   </body>
 </html>
