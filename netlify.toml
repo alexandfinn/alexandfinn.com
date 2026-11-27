@@ -1,0 +1,15 @@
+[build]
+  command = "bash scripts/build.sh"
+  publish = "build"
+
+[[redirects]]
+  from = "https://tessere.alexandfinn.com/"
+  to = "/tessere/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://tessere.alexandfinn.com/*"
+  to = "/tessere/:splat"
+  status = 200
+  force = true

@@ -6,9 +6,10 @@ The Alex & Finn website is a single static page. Its HTML, styles, and animated 
 
 ## Deployment
 
-This repository is automatically deployed to Netlify whenever changes are
-pushed to `main`. Netlify publishes the repository root directly; there is no
-build step.
+Netlify deploys pushes to `main`. The build copies the homepage and downloads
+the published static files from the Tessere release. Netlify serves those files
+at `tessere.alexandfinn.com`. A build hook from the private
+`alexandfinn/tessere` repository also triggers this build when the game changes.
 
 ## Local preview
 
